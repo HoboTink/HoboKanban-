@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CardCategory {
+  BUILDING
+  SYSTEM
+  AUTOMATION
+  PURIFIED_WATER
+  ENGINEERING
+  ENGINEERING_SYSTEMS
+  PROPERTY_MGMT
+  RELIABILITY
+  ALL_SITES
+  PEOPLE
+  RH_PW
+  GENERAL
+}
+
+enum CardStatus {
+  BACKLOG
+  IN_PROGRESS
+  REVIEW
+  COMPLETE
+}
+
+model Board {
+  id          String      @id @default(uuid())
+  name        String
+  description String?
+  columns     Column[]
+  cards       Card[]
+  savedViews  SavedView[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Column {
+  id        String   @id @default(uuid())
+  name      String
+  position  Int
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  boardId   String
+  cards     Card[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Card {
+  id               String        @id @default(uuid())
+  title            String
+  summary          String?
+  body             String?
+  status           CardStatus    @default(BACKLOG)
+  priority         Int           @default(0)
+  category         CardCategory  @default(BUILDING)
+  tags             String[]
+  owner            User?         @relation("UserCards", fields: [ownerId], references: [id])
+  ownerId          String?
+  board            Board         @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  boardId          String
+  column           Column        @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  columnId         String
+  updates          CardUpdate[]
+  attachments      Attachment[]
+  automationState  Json?
+  metadata         Json?
+  targetCompletion DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model CardUpdate {
+  id        String   @id @default(uuid())
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  cardId    String
+  author    User?    @relation(fields: [authorId], references: [id])
+  authorId  String?
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Attachment {
+  id           String   @id @default(uuid())
+  card         Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  cardId       String
+  fileName     String
+  fileSize     Int
+  storageKey   String
+  contentType  String
+  checksum     String?
+  uploadedBy   User?    @relation("UserAttachments", fields: [uploadedById], references: [id])
+  uploadedById String?
+  createdAt    DateTime @default(now())
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  name         String?
+  cards        Card[]        @relation("UserCards")
+  updates      CardUpdate[]
+  attachments  Attachment[]  @relation("UserAttachments")
+  savedViews   SavedView[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model SavedView {
+  id        String   @id @default(uuid())
+  name      String
+  filters   Json
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  boardId   String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .overlay { fill: rgba(15, 23, 42, 0.45); }
+      .modal { fill: #ffffff; stroke: #d0d4da; stroke-width: 2; }
+      .header { font: bold 28px 'Arial'; fill: #1f2933; }
+      .label { font: 16px 'Arial'; fill: #475569; }
+      .field { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .field-text { font: 18px 'Arial'; fill: #1f2933; }
+      .button { fill: #2563eb; }
+      .button-text { font: bold 18px 'Arial'; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="650" />
+  <rect class="overlay" opacity="0.45" width="1200" height="650" />
+  <g transform="translate(200,100)">
+    <rect class="modal" width="800" height="460" rx="24" />
+    <text class="header" x="260" y="70">Add card to In Progress</text>
+    <g transform="translate(80,110)">
+      <rect class="field" width="640" height="70" rx="12" />
+      <text class="label" x="20" y="30">Title</text>
+      <text class="field-text" x="20" y="54">Purified Water Loop Sanitization</text>
+    </g>
+    <g transform="translate(80,200)">
+      <rect class="field" width="640" height="90" rx="12" />
+      <text class="label" x="20" y="30">Summary</text>
+      <text class="field-text" x="20" y="60">Execute sanitization cycle and verify conductivity logs</text>
+    </g>
+    <g transform="translate(80,310)">
+      <rect class="field" width="300" height="70" rx="12" />
+      <text class="label" x="20" y="30">Owner</text>
+      <text class="field-text" x="20" y="54">Taylor</text>
+    </g>
+    <g transform="translate(420,310)">
+      <rect class="field" width="300" height="70" rx="12" />
+      <text class="label" x="20" y="30">Status</text>
+      <text class="field-text" x="20" y="54">IN_PROGRESS</text>
+    </g>
+    <g transform="translate(540,400)">
+      <rect class="button" width="180" height="60" rx="14" />
+      <text class="button-text" x="630" y="438" text-anchor="middle">Create card</text>
+    </g>
+  </g>
+</svg>

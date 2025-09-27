@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.npm/
+npm-debug.log*
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Build outputs
+/dist/
+/.turbo/
+/build/
+coverage/
+
+# Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Misc
+.tmp/
+.swp

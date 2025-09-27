@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <style>
+      .bg { fill: #f5f6f8; }
+      .navbar { fill: #0b7285; }
+      .header { fill: #1f2933; }
+      .card { fill: #ffffff; stroke: #d0d4da; stroke-width: 2; }
+      .card-title { font: 500 20px 'Arial'; fill: #1f2933; }
+      .card-text { font: 16px 'Arial'; fill: #4d5766; }
+      .label { font: bold 26px 'Arial'; fill: #ffffff; }
+      .column-title { font: bold 22px 'Arial'; fill: #1f2933; }
+      .column-count { font: 16px 'Arial'; fill: #6b7280; }
+      .badge { fill: #e5f3ff; stroke: #4299e1; stroke-width: 1; }
+      .badge-text { font: 14px 'Arial'; fill: #1d4ed8; }
+      .filter-bar { fill: #ffffff; stroke: #d0d4da; stroke-width: 2; }
+      .filter-text { font: 16px 'Arial'; fill: #6b7280; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="700" />
+  <rect class="navbar" x="0" y="0" width="1200" height="70" rx="8" />
+  <text class="label" x="36" y="45">KonBon Operations Board</text>
+  <rect class="filter-bar" x="40" y="100" width="1120" height="70" rx="14" />
+  <text class="filter-text" x="70" y="145">Search • Category • Owner • Reset Filters</text>
+  <g transform="translate(40,200)">
+    <rect class="header" width="1120" height="60" rx="10" fill="#ffffff" stroke="#d0d4da" stroke-width="2" />
+    <text x="24" y="38" font-size="22" font-family="Arial" fill="#1f2933">Overview • 5 cards in play • 4 owners • Updated moments ago</text>
+  </g>
+  <g transform="translate(40,290)">
+    <g id="column1">
+      <rect width="260" height="360" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+      <text class="column-title" x="20" y="40">Backlog</text>
+      <text class="column-count" x="20" y="68">2 cards</text>
+      <g transform="translate(20,90)">
+        <rect class="card" width="220" height="120" rx="14" />
+        <text class="card-title" x="16" y="36">Baseline walkthrough</text>
+        <text class="card-text" x="16" y="68">Facility inspection prep</text>
+        <rect class="badge" x="16" y="82" width="90" height="28" rx="14" />
+        <text class="badge-text" x="32" y="101">Building</text>
+      </g>
+      <g transform="translate(20,230)">
+        <rect class="card" width="220" height="110" rx="14" />
+        <text class="card-title" x="16" y="36">Firmware audit</text>
+        <text class="card-text" x="16" y="68">PLC versions check</text>
+      </g>
+    </g>
+    <g transform="translate(290,0)" id="column2">
+      <rect width="260" height="360" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+      <text class="column-title" x="20" y="40">In Progress</text>
+      <text class="column-count" x="20" y="68">1 card</text>
+      <g transform="translate(20,90)">
+        <rect class="card" width="220" height="140" rx="14" />
+        <text class="card-title" x="16" y="36">PW loop sanitization</text>
+        <text class="card-text" x="16" y="68">Verify conductivity logs</text>
+        <rect class="badge" x="16" y="82" width="150" height="28" rx="14" />
+        <text class="badge-text" x="32" y="101">Purified Water</text>
+      </g>
+    </g>
+    <g transform="translate(580,0)" id="column3">
+      <rect width="260" height="360" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+      <text class="column-title" x="20" y="40">Review</text>
+      <text class="column-count" x="20" y="68">1 card</text>
+      <g transform="translate(20,90)">
+        <rect class="card" width="220" height="120" rx="14" />
+        <text class="card-title" x="16" y="36">BMS alert tuning</text>
+        <text class="card-text" x="16" y="68">Threshold review</text>
+      </g>
+    </g>
+    <g transform="translate(870,0)" id="column4">
+      <rect width="260" height="360" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+      <text class="column-title" x="20" y="40">Complete</text>
+      <text class="column-count" x="20" y="68">1 card</text>
+      <g transform="translate(20,90)">
+        <rect class="card" width="220" height="120" rx="14" />
+        <text class="card-title" x="16" y="36">Engineering change</text>
+        <text class="card-text" x="16" y="68">Docs pending upload</text>
+      </g>
+    </g>
+  </g>
+</svg>
